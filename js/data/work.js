@@ -1,6 +1,6 @@
-// Projects, career path, skills and certificates. The home page and the CV page both read from here.
+// Projects, career path and certificates on the home page. The CV is its own PDF and does not read from here.
 
-// `result` is the one big line on the card. `points` are the details, shown on request and on the CV page.
+// `result` is the one big line on the card. `points` are the details, shown on request.
 export const projects = [
   {
     id: 'marketing',
@@ -76,15 +76,6 @@ export const proof = [
   { sketch: 'scan', big: '83% less', text: 'data scanned by BigQuery each day' },
   { sketch: 'checks', big: '540 tests', text: 'on the data, four times a day' },
   { sketch: 'clock', big: 'About 2.5 min', text: 'or less for 95 of every 100 runs' },
-];
-
-export const skills = [
-  ['Warehouses and modeling', 'BigQuery, ClickHouse, star schemas, history tables (SCD Type 2), partitioning, clustering'],
-  ['Pipelines', 'dbt-core, Airflow, Cloud Run, Cloud Functions, Python, Pandas, DuckDB'],
-  ['Databases', 'PostgreSQL, MySQL, Microsoft SQL Server'],
-  ['Dashboards', 'Looker Studio, Apache Superset'],
-  ['Infrastructure', 'Google Cloud, Docker, HAProxy, keepalived, Linux, Git'],
-  ['AI-assisted engineering', 'Coding agents limited by permission rules and command checks, with every change reviewed<span class="screen-only">. <a href="notes.html#ai-workflow">See how I use them</a></span>'],
 ];
 
 export const certificates = [

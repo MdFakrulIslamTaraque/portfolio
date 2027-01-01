@@ -5,5 +5,19 @@
 .lab .grid{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:clamp(1px,.15vw,2px)}
 .lab i{aspect-ratio:1/1.2;border:1px solid var(--rule);border-radius:1px;background:var(--soft)}
 .lab i.on{background:var(--red);border-color:var(--red)}
+
+/* The slider moved but the table isn't partitioned: the unwanted days fade and come back, and a hint points at the button. */
+.lab i.tried{animation:spring-back .9s ease-in-out}
+@keyframes spring-back{35%,50%{opacity:.25}}
+.hint{display:grid;grid-template-rows:0fr;margin-top:-14px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:grid-template-rows .3s,margin .3s,opacity .3s,transform .3s,visibility .3s}
+.hint>div{overflow:hidden}
+.hint p{position:relative;max-width:none;margin-top:8px;padding:10px 14px;background:var(--soft);border-left:3px solid var(--blue);font-size:16px;line-height:1.4}
+.hint p::before{content:"";position:absolute;left:60px;top:-7px;border:solid transparent;border-width:0 8px 7px;border-bottom-color:var(--soft)}
+.stuck .hint{grid-template-rows:1fr;margin-top:-6px;opacity:1;visibility:visible;transform:none}
+.stuck .part{animation:look-here 1.4s ease-out 2}
+@keyframes look-here{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 55%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
+@media(max-width:420px){.lab .row{gap:8px}.lab .row button{flex:1;padding-inline:6px}} /* side by side, so the hint's arrow stays under the first button */
+@media(prefers-reduced-motion:reduce){.lab i.tried,.stuck .part{animation:none}.hint{transition:none}}
+
 pre{margin:0;padding:14px;border:1px solid var(--rule);border-radius:4px;background:var(--soft);overflow-x:auto;font:15px/1.5 ui-monospace,Menlo,monospace}
 code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;overflow-wrap:anywhere}

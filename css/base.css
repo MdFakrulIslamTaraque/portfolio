@@ -73,9 +73,25 @@ svg text{font:500 18px var(--sans);fill:var(--ink);text-anchor:middle}
 #contact a,#contact button{color:#fff}
 #contact .btn,#contact button{background:transparent;border-color:#fff}
 #contact .btn:hover,#contact button:hover{background:var(--fill-hover)}
-.mail{font-weight:600;font-size:clamp(22px,4vw,38px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.mail{font-weight:600;font-size:clamp(18px,max(4vw,min(5.6vw,22px)),38px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere} /* small enough to stay on one line on a 320px phone */
+.address{display:flex;align-items:center;gap:10px}
+.icon{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#contact #copy{position:relative;flex:none;width:44px;padding:0;border-color:transparent}
+#copy .tick,#copy.done .sheets{display:none}
+#copy.done .tick{display:block}
+.said{position:absolute;bottom:100%;left:50%;translate:-50% 0;padding:3px 10px;border-radius:4px;background:#fff;color:var(--fill);font-size:14px}
+.said:empty{display:none}
+
+/* footer, the last line of the contact section */
+#contact{padding-bottom:14px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;margin-top:clamp(20px,3vw,40px);padding-top:14px;border-top:1px solid rgb(255 255 255/.28);font-size:16px}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 26px}
+.foot a{min-height:44px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .icon{width:18px;height:18px}
 
 @media(max-width:620px){
+  .foot nav{order:-1;width:100%;justify-content:space-between}
   #menu .in{justify-content:space-between;gap:4px 12px}
   #menu .me{margin-right:0}
   #menu .me span{display:none}
