@@ -12,7 +12,8 @@ const AGAIN = 1200;  // a wheel that never goes quiet may move one more step aft
 const SWIPE = 40;    // pixels a finger travels before it counts as a swipe
 const SHAKE = 10;    // pixels a resting finger may drift and still count as holding
 const LONG = 400;    // milliseconds after which a touch is a hold, not a tap
-const NEAR = 80;    // pixels short of a full screen at which the story takes over, so the menu never covers it
+const RECENT = 300;  // milliseconds after a wheel or finger movement in which the page may still be moving because of it
+const NEAR = 80;     // pixels short of a full screen at which the story takes over, so the menu never covers it
 const LAST = story.length - 1;
 
 const runners = {
@@ -51,7 +52,8 @@ export const mountStory = track => {
   const noMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let at = -1, waited = 0, shown = 0, held = false;
   let pinned = false, stride = 0, before = 0;
-  let byHand = false, leaving = 0, lastWheel = 0, lastMove = 0, touch = null;
+  let byHand = false, leaving = 0, stopping = false, touch = null;
+  let lastWheel = 0, lastMove = 0, lastHand = 0, lastScroll = 0;
 
   const show = i => {
     if (i === at) return;
@@ -77,14 +79,22 @@ export const mountStory = track => {
   const go = i => { show(i); if (pinned) settle(); };
   const onScroll = () => {
     if (!pinned) return;
+    const now = performance.now();
     let s = scrolled();
-    // A wheel or finger that runs into the story from above stops at the step on show, however fast it came.
+    if (now - lastScroll > PAUSE) stopping = false;
+    lastScroll = now;
+    // A wheel or finger that runs into the story from above stops at the step on show, however fast it came, and the
+    // step then resists the rest of that movement. It never pulls back a page that is leaving the story, or one moved
+    // by something this code can't see, such as the scrollbar or a wheel turned over the scrollbar.
     const arriving = before < -2 && s > before && s >= -NEAR;
-    if (byHand && !leaving && (arriving || filling(before)) && Math.abs(s - at * stride) > 2) {
+    const out = at === 0 && s < 0 || at === LAST && s > LAST * stride;
+    const drifting = filling(before) && !out && Math.abs(s - at * stride) > 2 && (stopping || now - lastHand < RECENT);
+    if (byHand && !leaving && (arriving || drifting)) {
       settle();
       s = scrolled();
       if (arriving) {
-        lastMove = lastWheel = performance.now();
+        stopping = true;
+        lastMove = lastWheel = now;
         if (touch) touch.own = touch.used = true;
       }
     }
@@ -111,7 +121,7 @@ export const mountStory = track => {
   const onWheel = e => {
     byHand = true;
     const now = performance.now(), fresh = now - lastWheel > PAUSE || now - lastMove > AGAIN, way = Math.sign(e.deltaY);
-    lastWheel = now;
+    lastWheel = lastHand = now;
     if (!filling() || !way || e.ctrlKey || leaving === way) return;
     leaving = 0;
     if (fresh && !tooSoon(way)) {
@@ -123,6 +133,7 @@ export const mountStory = track => {
   };
   const onTouchMove = e => {
     byHand = true;
+    lastHand = performance.now();
     if (!touch) return;
     const across = touch.x - e.touches[0].clientX, down = touch.y - e.touches[0].clientY, way = Math.sign(down);
     if (Math.hypot(across, down) > SHAKE) touch.moved = true;
