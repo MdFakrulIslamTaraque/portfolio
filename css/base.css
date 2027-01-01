@@ -58,8 +58,9 @@ button[aria-pressed=true]:hover,.main:hover{background:var(--fill-hover)}
 .hot{stroke:var(--red);fill:color-mix(in srgb,var(--red) 22%,var(--bg))}
 svg text{font:500 18px var(--sans);fill:var(--ink);text-anchor:middle}
 
-/* top menu */
-#menu{position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 1px var(--rule);padding-inline:max(5vw,16px)}
+/* top menu. Scripts fill in the menu, ID card, story and notes after the page first shows, so each has a minimum height
+   here or in its own file. Without it, the page jumps while it loads */
+#menu{position:sticky;top:0;min-height:var(--menu);z-index:5;background:var(--bg);box-shadow:0 1px var(--rule);padding-inline:max(5vw,16px)}
 #menu .in{display:flex;align-items:center;gap:4px 28px;min-height:var(--menu)}
 #menu a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;white-space:nowrap}
 #menu a:hover{text-decoration:underline}

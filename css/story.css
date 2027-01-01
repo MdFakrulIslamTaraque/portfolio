@@ -1,7 +1,7 @@
 /* The pipeline story. js/components/pipeline-story.js adds .pinned when a whole step fits on the screen:
    the box then fills the screen until the steps are read. Without it, the box scrolls like any other.
    .focused is on the page while the box fills the screen, and moves the top menu out of the way. */
-#story{padding-block:0}
+#story{padding-block:0;min-height:100svh}
 #story:has(.pinned){scroll-margin-top:calc(-1*var(--menu))}
 #menu{transition:translate .3s}
 .focused #menu:not(:focus-within){translate:0 -110%}
