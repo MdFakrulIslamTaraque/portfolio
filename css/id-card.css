@@ -1,0 +1,29 @@
+/* The ID card on its strap. .turned is set by js/components/id-card.js. */
+#card{justify-self:center;width:min(100%,310px);perspective:1200px}
+.strap{width:22px;height:76px;margin:auto;background:var(--fill)}
+.clip{width:36px;height:18px;margin:-2px auto -9px;border:3px solid var(--mut);border-radius:5px;background:var(--bg);position:relative;z-index:1}
+
+.flip{display:grid;cursor:pointer}
+.face{position:relative;grid-area:1/1;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:420px;padding-bottom:18px;
+  background:var(--bg);border:1px solid var(--rule);border-radius:10px;overflow:hidden;box-shadow:0 18px 36px -20px rgb(15 50 60/.5);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.face.back{transform:rotateY(180deg)}
+.turned .face.front{transform:rotateY(-180deg)}
+.turned .face.back{transform:none}
+
+.bar{align-self:stretch;padding:22px 16px 12px;background:var(--fill);color:#fff;font-weight:600}
+.face img{display:block;margin:20px 0 14px;border-radius:4px;background:#fff;outline:1px solid var(--rule);object-fit:cover}
+.name{font-weight:600;font-size:19px;line-height:1.25;padding-inline:14px}
+.role{color:var(--mut)}
+.face dl{align-self:stretch;margin:14px 20px 0;padding-top:12px;border-top:1px solid var(--rule);display:grid;gap:4px;font-size:15px}
+.face dl div{display:flex;justify-content:space-between;gap:12px}
+.face dt{color:var(--mut)}
+.face dd{margin:0;font-weight:600;text-align:right}
+.face ul{list-style:none;padding:0 20px;margin:auto 0;display:grid;gap:20px;text-align:left;align-self:stretch}
+.face li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;font-size:15px;line-height:1.35;color:var(--mut)}
+.face li b{display:block;font-weight:600;font-size:17px;color:var(--ink)}
+.face li .b,.face li .r{stroke-width:3}
+.turn{display:flex;margin:18px auto 0}
+
+@media(max-width:820px){.strap{height:36px}}
+@media(prefers-reduced-motion:reduce){.face{transition:none}}

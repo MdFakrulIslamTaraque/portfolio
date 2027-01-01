@@ -1,0 +1,82 @@
+/* Colours, type and the small parts every page uses. Change a colour or font here and it changes everywhere.
+   Two rules keep the look calm: one font family, and red only ever means "data read and paid for". */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#111a21);
+  --soft:light-dark(#f2f5f6,#18242d);
+  --rule:light-dark(#d3dce0,#2f3e49);
+  --ink:light-dark(#16242d,#e8eef1);
+  --mut:light-dark(#51636e,#a9b8c1);
+  --blue:light-dark(#0f5a6b,#7fc7d6);
+  --red:light-dark(#b3361f,#ff8d73);
+  --fill:#0f4c5a;
+  --fill-hover:#0a3842;
+  --sans:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+  --menu:64px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:var(--menu)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.8vw,56px);letter-spacing:-.025em;line-height:1.06}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.018em}
+h3{font-size:21px;letter-spacing:-.008em}
+p{margin:0;max-width:62ch}
+ul{margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+button,input{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 18px;border:1px solid var(--blue);border-radius:4px;background:var(--bg);color:var(--blue);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:16px}
+button:hover,.btn:hover{background:var(--soft)}
+button[aria-pressed=true],.main{background:var(--fill);color:#fff;border-color:var(--fill)}
+button[aria-pressed=true]:hover,.main:hover{background:var(--fill-hover)}
+
+.band{padding-block:clamp(52px,6.5vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.soft{background:var(--soft)}
+.head{display:grid;gap:10px;margin-bottom:clamp(24px,3vw,40px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.big{font-weight:600;font-size:clamp(23px,2.4vw,30px);line-height:1.15;letter-spacing:-.015em}
+.mut{color:var(--mut);font-size:16px}
+.skip{position:absolute;left:-999px;z-index:9;padding:12px 16px;background:var(--bg)}
+.skip:focus{left:8px;top:8px}
+.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* for screen readers only */
+
+/* line drawings: .b is the object, .r is the part to look at, .s a pale fill, .n no fill, .hot is paid-for data */
+.sketch{display:block;width:100%;height:auto}
+.b,.r{stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:var(--bg)}
+.b{stroke:var(--mut)}
+.r{stroke:var(--blue)}
+.s{fill:var(--soft)}
+.n{fill:none}
+.hot{stroke:var(--red);fill:color-mix(in srgb,var(--red) 22%,var(--bg))}
+svg text{font:500 18px var(--sans);fill:var(--ink);text-anchor:middle}
+
+/* top menu */
+#menu{position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 1px var(--rule);padding-inline:max(5vw,16px)}
+#menu .in{display:flex;align-items:center;gap:4px 28px;min-height:var(--menu)}
+#menu a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;white-space:nowrap}
+#menu a:hover{text-decoration:underline}
+#menu a[aria-current]{color:var(--blue);font-weight:600}
+#menu .me{gap:12px;margin-right:auto;font-weight:600;font-size:18px}
+#menu .me img{border-radius:50%;border:1px solid var(--rule);object-fit:cover}
+
+/* contact */
+#contact{background:var(--fill);color:#fff}
+#contact .in{display:grid;gap:22px}
+#contact a,#contact button{color:#fff}
+#contact .btn,#contact button{background:transparent;border-color:#fff}
+#contact .btn:hover,#contact button:hover{background:var(--fill-hover)}
+.mail{font-weight:600;font-size:clamp(22px,4vw,38px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+
+@media(max-width:620px){
+  #menu .in{justify-content:space-between;gap:4px 12px}
+  #menu .me{margin-right:0}
+  #menu .me span{display:none}
+}

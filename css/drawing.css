@@ -1,0 +1,31 @@
+/* Gives the notebook's drawings this site's look. js/components/notebook.js adds this file and the colours to each drawing.
+   The drawings name their colours directly, so each rule below finds one by its original value. */
+html,body{background:var(--bg)!important;color:var(--ink)!important;font-family:var(--sans)!important}
+html{overflow:hidden} /* the frame is always as tall as its drawing, so it never needs a scrollbar */
+svg{fill:var(--ink);font-family:var(--sans);font-weight:600;font-size:16px;background:var(--bg)}
+svg text{font-family:var(--sans)!important}
+text[style*="14px"],.s{font-size:13px!important;font-weight:400;fill:var(--mut)}
+text[fill="#a81f16"]{fill:var(--ink)}
+g[filter]{filter:none}
+rect{rx:5px}
+rect[fill="#e9edf2"]{fill:var(--bg)}
+
+/* boxes: plain, step, finish, trouble, empty */
+rect[fill="#fff"],rect.n{fill:var(--bg);stroke:var(--mut)}
+rect[fill="#dceaf4"],rect.p{fill:var(--soft);stroke:var(--blue)}
+rect[fill="#fbeeda"],rect.o{fill:color-mix(in srgb,var(--blue) 24%,var(--bg));stroke:var(--blue)}
+rect[fill="#fbe6e3"],rect.r{fill:color-mix(in srgb,var(--ink) 12%,var(--bg));stroke:var(--ink)}
+rect[fill="none"],rect.z{fill:none;stroke:var(--mut)}
+
+/* arrows, moving dots, step numbers */
+path[stroke],path.e,g[stroke]{stroke:var(--mut)}
+marker path{fill:var(--mut)}
+g.g{fill:var(--blue)}
+circle[fill="#152331"],.k circle{fill:var(--ink)}
+text[fill="#fff"],.k text{fill:var(--bg)!important}
+
+/* the buttons under a drawing */
+.b{padding:10px 0 0!important}
+button{min-height:44px;padding:8px 16px!important;border:1px solid var(--blue)!important;border-radius:4px!important;background:var(--bg)!important;color:var(--blue)!important;font-weight:600!important}
+button:hover{background:var(--soft)!important}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}

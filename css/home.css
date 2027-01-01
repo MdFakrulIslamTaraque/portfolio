@@ -1,0 +1,49 @@
+/* Home page sections, top to bottom. The story, the ID card and the query cost game have their own files. */
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+#home{padding-top:0}
+.intro{display:grid;gap:24px;padding-top:clamp(36px,5vw,64px)}
+.intro p{font-size:19px;color:var(--mut)}
+
+/* four numbers */
+#proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+#proof p{border-left:2px solid var(--blue);padding-left:16px;font-size:16px;line-height:1.4;color:var(--mut)}
+#proof .big{display:block;color:var(--ink);margin-bottom:4px}
+
+/* projects */
+#work{border-top:1px solid var(--rule)}
+#jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,60px)}
+.job{border-top:1px solid var(--mut);padding-top:20px;display:grid;gap:6px;align-content:start}
+.job .sketch{width:132px;margin-bottom:8px}
+.job .big{margin-top:10px}
+.job ul{padding-left:20px;display:grid;gap:8px}
+.job .tools{color:var(--mut);font-size:16px}
+mark{background:none;color:var(--blue);font-weight:600}
+summary{min-height:44px;display:inline-flex;align-items:center;color:var(--blue);cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* career path */
+.trip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px 48px;align-items:start}
+#journey{position:relative;padding:0;margin:0;list-style:none}
+#journey::before{content:"";position:absolute;left:27px;top:30px;bottom:60px;width:2px;background:var(--rule)}
+#journey li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 24px;padding-bottom:32px}
+#journey li:last-child{padding-bottom:0}
+#journey .sketch{width:56px;height:56px;padding:12px;background:var(--bg);border:1px solid var(--mut);border-radius:50%}
+#journey .sketch .b,#journey .sketch .r{stroke-width:3.5}
+#journey li:last-child .sketch{border:2px solid var(--blue)}
+.when{color:var(--mut);font-size:16px}
+
+/* notes teaser */
+.teaser{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.paper{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:clamp(18px,3vw,32px)}
+#more-posts{list-style:none;margin:0 0 20px;padding:0}
+#more-posts a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:18px;line-height:1.35}
+#more-posts b{font-weight:600}
+#more-posts a:hover b{text-decoration:underline}
+
+@media(max-width:820px){
+  .hero,.trip,.teaser,#jobs{grid-template-columns:minmax(0,1fr)}
+  #proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  #proof{gap:28px 20px}
+  #journey li{gap:0 16px}
+}

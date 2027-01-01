@@ -1,0 +1,43 @@
+// The pipeline story, one chapter per screen. Each chapter ends on a question, and its button opens the next one.
+// `runner` picks the drawing of what runs the jobs. `read` is how full of red the warehouse is, from 0 to 1.
+export const story = [
+  {
+    title: 'Daily batch',
+    text: 'I took over a platform whose dashboards updated once a day. The cluster behind it never switched off.',
+    big: 'SEK 3,600',
+    label: 'a month, just to run the jobs',
+    question: 'Why pay all day for one daily job?',
+    next: 'See what I tried',
+    runner: 'racks',
+    runnerLabel: 'Airflow, always on',
+    read: 0,
+    dots: 1,
+    seconds: 9,
+  },
+  {
+    title: 'Every 15 minutes',
+    text: 'I moved the jobs to Cloud Run. They start, work and stop, 96 times a day.',
+    big: 'SEK 346',
+    label: 'a month to run the jobs, December 2026',
+    question: 'But BigQuery was now reading 8.5 TiB a day. Reading what?',
+    next: 'See what I found',
+    runner: 'box',
+    runnerLabel: 'dbt, only when needed',
+    read: 1,
+    dots: 7,
+    seconds: 5,
+  },
+  {
+    title: 'Read only what changed',
+    text: 'I traced the cost job by job, then split the tables so each run reads only the slices it needs.',
+    big: '1.4 TiB',
+    label: 'read a day, down from 8.5',
+    question: '96 updates a day instead of one, and by December 2026 a whole bill 23% lower than at the start.',
+    next: 'See the results',
+    runner: 'box',
+    runnerLabel: 'dbt, only when needed',
+    read: 0.17,
+    dots: 3,
+    seconds: 5,
+  },
+];
